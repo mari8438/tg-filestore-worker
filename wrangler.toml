@@ -3,18 +3,27 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-# Comma-separated Telegram User IDs allowed to generate links & upload
+# Channel / Bot brand name shown in bot messages
+BRAND_NAME = "@Anime_Starfall🥰"
+# Comma-separated Telegram User IDs allowed to generate links & upload (first ID gets auto-links if enabled)
 ADMIN_IDS = "123456789"
-# Private/Public Storage (Dump) Channel ID where files live (bot must be admin)
+# Primary Storage (Dump) Channel ID where files live (bot must be admin)
 STORAGE_CHANNEL_ID = "-1001234567890"
-# Optional: Force-Sub channels as JSON array: [{"id":"-100111222333","url":"https://t.me/YourChannel","name":"Main Channel"}]
+# Optional: Extra storage channel slots as JSON map: '{"1":"-100111222333","2":"-100444555666"}'
+STORAGE_CHANNELS = "{}"
+# Optional: Force-Sub channels as JSON array (add "request":true for private Request-to-Join channels)
+# Example: '[{"id":"-100111222333","url":"https://t.me/Anime_Starfall","name":"@Anime_Starfall🥰","request":false}]'
 FORCE_SUB_CHANNELS = "[]"
+# Cache verified Force-Sub status in KV for N seconds (0 = disabled; saves Telegram API calls)
+FORCE_SUB_CACHE_SECONDS = "300"
 # Set "true" to prevent users from forwarding/saving sent files
 PROTECT_CONTENT = "false"
 # Auto-delete sent files after N minutes (requires FILESTORE_KV binding below; 0 = disabled)
 AUTO_DELETE_MINUTES = "0"
+# Set "true" to auto-DM permanent links to primary admin whenever media is posted to a storage channel
+AUTO_LINK_CHANNEL_POSTS = "false"
 # Custom start welcome text
-START_TEXT = "👋 <b>Welcome!</b>\n\nSend me a valid file link to receive your files instantly."
+START_TEXT = "👋 <b>Welcome to @Anime_Starfall🥰 File Store!</b>\n\nSend a valid file link from @Anime_Starfall🥰 to receive your files instantly."
 
 # Optional: Uncomment after creating a KV namespace (`npx wrangler kv namespace create FILESTORE_KV`)
 # [[kv_namespaces]]

@@ -1,16 +1,30 @@
 /**
  * Lightweight Telegram Bot API wrapper using native Cloudflare Workers fetch().
+ * Includes automatic short-wait 429 FloodWait retry handling to prevent silent drops.
  */
 
-export async function callApi(token, method, params = {}) {
+const MAX_RETRY_AFTER_SEC = 5;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function callApi(token, method, params = {}, attempt = 0) {
   const url = `https://api.telegram.org/bot${token}/${method}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(params),
   });
+
   const data = await res.json();
   if (!data.ok) {
+    const retryAfter = Number(data.parameters?.retry_after || 0);
+    if (data.error_code === 429 && retryAfter > 0 && retryAfter <= MAX_RETRY_AFTER_SEC && attempt < 2) {
+      await sleep((retryAfter + 0.2) * 1000);
+      return callApi(token, method, params, attempt + 1);
+    }
+
     const err = new Error(data.description || `Telegram API error on ${method}`);
     err.code = data.error_code;
     err.parameters = data.parameters || {};
@@ -69,6 +83,7 @@ export function setWebhook(token, url, secretToken) {
   return callApi(token, "setWebhook", {
     url,
     secret_token: secretToken,
-    allowed_updates: ["message", "callback_query"],
+    // Only subscribe to updates we actually process to minimize Worker invocations
+    allowed_updates: ["message", "channel_post", "chat_join_request"],
   });
 }

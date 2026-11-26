@@ -1,7 +1,7 @@
 {
   "name": "tg-filestore-worker",
-  "version": "1.0.0",
-  "description": "Serverless Telegram File Store Bot powered by Cloudflare Workers (JavaScript)",
+  "version": "2.0.0",
+  "description": "Ultra-lean Serverless Telegram File Store Bot for @Anime_Starfall🥰 powered by Cloudflare Workers",
   "main": "src/index.js",
   "type": "module",
   "scripts": {

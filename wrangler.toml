@@ -1,0 +1,26 @@
+name = "tg-filestore-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated Telegram User IDs allowed to generate links & upload
+ADMIN_IDS = "123456789"
+# Private/Public Storage (Dump) Channel ID where files live (bot must be admin)
+STORAGE_CHANNEL_ID = "-1001234567890"
+# Optional: Force-Sub channels as JSON array: [{"id":"-100111222333","url":"https://t.me/YourChannel","name":"Main Channel"}]
+FORCE_SUB_CHANNELS = "[]"
+# Set "true" to prevent users from forwarding/saving sent files
+PROTECT_CONTENT = "false"
+# Auto-delete sent files after N minutes (requires FILESTORE_KV binding below; 0 = disabled)
+AUTO_DELETE_MINUTES = "0"
+# Custom start welcome text
+START_TEXT = "👋 <b>Welcome!</b>\n\nSend me a valid file link to receive your files instantly."
+
+# Optional: Uncomment after creating a KV namespace (`npx wrangler kv namespace create FILESTORE_KV`)
+# [[kv_namespaces]]
+# binding = "FILESTORE_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Cron trigger for auto-deleting expired messages (runs every 5 minutes if FILESTORE_KV is bound)
+[triggers]
+crons = ["*/5 * * * *"]

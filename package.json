@@ -1,0 +1,16 @@
+{
+  "name": "tg-filestore-worker",
+  "version": "1.0.0",
+  "description": "Serverless Telegram File Store Bot powered by Cloudflare Workers (JavaScript)",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  },
+  "license": "MIT"
+}

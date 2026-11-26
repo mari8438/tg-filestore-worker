@@ -6,9 +6,9 @@ compatibility_date = "2025-01-01"
 # Channel / Bot brand name shown in bot messages
 BRAND_NAME = "@Anime_Starfall🥰"
 # Comma-separated Telegram User IDs allowed to generate links & upload (first ID gets auto-links if enabled)
-ADMIN_IDS = "123456789"
+ADMIN_IDS = "8909968613,8814651149"
 # Primary Storage (Dump) Channel ID where files live (bot must be admin)
-STORAGE_CHANNEL_ID = "-1001234567890"
+STORAGE_CHANNEL_ID = "-1005842087940"
 # Optional: Extra storage channel slots as JSON map: '{"1":"-100111222333","2":"-100444555666"}'
 STORAGE_CHANNELS = "{}"
 # Optional: Force-Sub channels as JSON array (add "request":true for private Request-to-Join channels)
@@ -25,11 +25,11 @@ AUTO_LINK_CHANNEL_POSTS = "false"
 # Custom start welcome text
 START_TEXT = "👋 <b>Welcome to @Anime_Starfall🥰 File Store!</b>\n\nSend a valid file link from @Anime_Starfall🥰 to receive your files instantly."
 
-# Optional: Uncomment after creating a KV namespace (`npx wrangler kv namespace create FILESTORE_KV`)
-# [[kv_namespaces]]
-# binding = "FILESTORE_KV"
-# id = "YOUR_KV_NAMESPACE_ID"
+# KV namespace for /revoke, /ban, /unban, Force-Sub cache, and bot username cache
+[[kv_namespaces]]
+binding = "FILESTORE_KV"
+id = "7a102acbcc7b4c4b951bf8b1cd82654c"
 
-# Cron trigger for auto-deleting expired messages (runs every 5 minutes if FILESTORE_KV is bound)
-[triggers]
-crons = ["*/5 * * * *"]
+# Cron trigger disabled while AUTO_DELETE_MINUTES = "0" to save free-tier KV list quota
+# [triggers]
+# crons = ["*/5 * * * *"]
